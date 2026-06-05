@@ -1,0 +1,27 @@
+# Embroidery Production Management System - Tasks
+
+- [x] Backend Implementation
+    - [x] Create `backend/requirements.txt`
+    - [x] Create `backend/database.py`
+    - [x] Create `backend/models/production.py`
+    - [x] Create `backend/schemas/production.py`
+    - [x] Create `backend/services/production_service.py`
+    - [x] Create `backend/routes/production.py`
+    - [x] Create `backend/main.py`
+- [x] Frontend Implementation
+    - [x] Initialize Vite + React project in `frontend/`
+    - [x] Install dependencies (`@mui/material`, `@mui/icons-material`, `@mui/x-data-grid`, `axios`, `recharts`, `react-router-dom`)
+    - [x] Create API client (`frontend/src/api/productionApi.js`)
+    - [x] Create layout and route structure
+    - [x] Create components (`ProductionTable.jsx`)
+    - [x] Create pages:
+        - [x] `Dashboard.jsx`
+        - [x] `ProductionList.jsx`
+        - [x] `AddProduction.jsx`
+        - [x] `ProductionDetail.jsx`
+        - [x] `EditProduction.jsx`
+- [ ] Verification and Testing
+    - [ ] Test Backend API CRUD and validation
+    - [ ] Verify frontend-backend integration
+    - [ ] Test live totals on the entry and edit screens
+    - [ ] Test search filters and pagination
