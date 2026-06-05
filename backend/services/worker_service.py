@@ -1,11 +1,11 @@
-import sqlite3
+import psycopg2
 from datetime import datetime
 from typing import List, Optional
 from database import get_db_connection
 
 async def get_all_workers() -> List[dict]:
     """
-    Fetches all workers from the SQLite database, sorted by name.
+    Fetches all workers from the PostgreSQL database, sorted by name.
     """
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -36,12 +36,12 @@ async def create_worker(name: str) -> dict:
     cursor = conn.cursor()
     try:
         cursor.execute(
-            "INSERT INTO workers (name, created_at) VALUES (?, ?)",
+            "INSERT INTO workers (name, created_at) VALUES (%s, %s) RETURNING id",
             (cleaned_name, current_time)
         )
+        inserted_id = cursor.fetchone()["id"]
         conn.commit()
-        inserted_id = cursor.lastrowid
-    except sqlite3.IntegrityError:
+    except psycopg2.IntegrityError:
         conn.close()
         raise ValueError(f"Worker with name '{cleaned_name}' already exists.")
     except Exception as e:
@@ -57,7 +57,7 @@ async def create_worker(name: str) -> dict:
 
 async def delete_worker(worker_id: str) -> bool:
     """
-    Deletes a worker by ID from SQLite.
+    Deletes a worker by ID from PostgreSQL.
     """
     try:
         int_id = int(worker_id)
@@ -66,8 +66,9 @@ async def delete_worker(worker_id: str) -> bool:
 
     conn = get_db_connection()
     cursor = conn.cursor()
-    cursor.execute("DELETE FROM workers WHERE id = ?", (int_id,))
+    cursor.execute("DELETE FROM workers WHERE id = %s", (int_id,))
     deleted = cursor.rowcount > 0
     conn.commit()
     conn.close()
     return deleted
+
